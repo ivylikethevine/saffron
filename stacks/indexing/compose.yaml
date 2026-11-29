@@ -53,27 +53,27 @@ services:
         - http://localhost:8191/
     networks:
       - servarr_bridge
-  byparr:
-    container_name: byparr
-    extends:
-      file: ../common.yaml
-      service: base-settings
-    labels:
-      homepage.group: Indexing
-      homepage.name: Byparr
-      homepage.icon: mdi-shield-search
-      homepage.href: http://${HOMEPAGE_HOST:-localhost}:8192
-      homepage.description: Indexer proxy
-    image: ghcr.io/thephaseless/byparr:3.0.4
-    shm_size: 2gb
-    ports:
-      - 8192:8191
-    deploy:
-      resources:
-        limits:
-          memory: 1G
-    networks:
-      - servarr_bridge
+ # byparr:
+ #   container_name: byparr
+ #   extends:
+ #     file: ../common.yaml
+ #     service: base-settings
+ #   labels:
+ #     homepage.group: Indexing
+ #     homepage.name: Byparr
+ #     homepage.icon: mdi-shield-search
+ #     homepage.href: http://${HOMEPAGE_HOST:-localhost}:8192
+ #     homepage.description: Indexer proxy
+ #   image: ghcr.io/thephaseless/byparr:3.0.4
+ #   shm_size: 2gb
+ #   ports:
+ #     - 8192:8191
+ #   deploy:
+ #     resources:
+ #       limits:
+ #         memory: 1G
+ #   networks:
+ #     - servarr_bridge
 networks:
   servarr_bridge:
     external: true

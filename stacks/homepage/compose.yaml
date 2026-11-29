@@ -11,8 +11,6 @@ services:
       HOMEPAGE_ALLOWED_HOSTS: ${HOMEPAGE_ALLOWED_HOSTS:-*}
     volumes:
       - /containers/homepage:/app/config
-      # discovery reads containers through homepage-socket-proxy
-      - ./docker.yaml:/app/config/docker.yaml:ro
     depends_on:
       - homepage-socket-proxy
     deploy:
@@ -46,7 +44,7 @@ services:
     networks:
       - socket
 networks:
-  saffron_default:
-    external: true
   socket:
     internal: true
+  saffron_default:
+    external: true

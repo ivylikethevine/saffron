@@ -1,16 +1,13 @@
 services:
-  # Not extended from base-settings: no-new-privileges and the /etc/localtime mount
-  # are untested against Android's init.
   redroid:
-    image: &redroid-image erstt/redroid:13.0.0_ndk_ChromeOS
+    image: erstt/redroid:13.0.0_ndk_ChromeOS
     container_name: redroid
     privileged: true
-    restart: "no"
+    restart: no
     logging:
       options:
         max-size: 10m
         max-file: "3"
-    # No swap: a container thrashing swap stalls the whole host.
     mem_limit: ${REDROID_MEM_LIMIT:-3g}
     memswap_limit: ${REDROID_MEM_LIMIT:-3g}
     shm_size: 1g
@@ -25,7 +22,6 @@ services:
       - androidboot.redroid_dpi=${REDROID_DPI:-420}
       - androidboot.redroid_fps=30
       - androidboot.use_memfd=true
-    # Boot takes 1-9 minutes on this image.
     healthcheck:
       test:
         - CMD
@@ -42,7 +38,7 @@ services:
     extends:
       file: ../common.yaml
       service: base-settings
-    restart: "no"
+    restart: no
     labels:
       homepage.group: Web
       homepage.name: instadroid
@@ -52,13 +48,12 @@ services:
     depends_on:
       redroid:
         condition: service_started
-    # Reaches redroid's ADB on 127.0.0.1:5555; the feed binds FEED_HOST:FEED_PORT.
     network_mode: host
     env_file:
       - path: .env
         required: false
     environment:
-      REDROID_IMAGE: *redroid-image
+      REDROID_IMAGE: erstt/redroid:13.0.0_ndk_ChromeOS
       IG_AUTO_INSTALL: 1
     volumes:
       - /containers/instadroid/db:/db
@@ -67,5 +62,4 @@ services:
       - /containers/instadroid/apk:/apk
     mem_limit: 256m
     memswap_limit: 256m
-    # The image's own healthcheck probes /health.
 networks: {}

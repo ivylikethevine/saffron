@@ -7,7 +7,7 @@ services:
       homepage.icon: dozzle.png
       homepage.href: http://${HOMEPAGE_HOST:-localhost}:9999
       homepage.description: Container logs
-    image: amir20/dozzle:v11.3.2
+    image: amir20/dozzle:v11.3.5
     extends:
       file: ../common.yaml
       service: base-settings

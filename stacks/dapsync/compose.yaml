@@ -23,7 +23,6 @@ services:
     extra_hosts:
       - host.docker.internal:host-gateway
     volumes:
-      - /containers/dapsync:/config
       # rslave so a card mounted on the host after startup appears in the container.
       - type: bind
         source: ${DAP_MOUNT:-/mnt/dap}
@@ -40,5 +39,6 @@ services:
         - CMD
         - python3
         - -c
-        - import urllib.request; urllib.request.urlopen('http://localhost:8095/', timeout=3)
+        - import urllib.request;
+          urllib.request.urlopen('http://localhost:8095/', timeout=3)
 networks: {}
